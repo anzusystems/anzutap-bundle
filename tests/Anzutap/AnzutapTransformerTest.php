@@ -171,6 +171,61 @@ final class AnzutapTransformerTest extends AnzuKernelTestCase
                     ],
                 ]],
             ],
+            'script and style content is dropped, paragraphs around them are kept' => [
+                'html' => '<p>kept before</p><script>var dropped = "<b>";</script><style>.dropped{color:red}</style><p>kept after</p>',
+                'anzuTap' => ['type' => 'doc', 'content' => [
+                    [
+                        'type' => 'paragraph',
+                        'content' => [
+                            [
+                                'type' => 'text',
+                                'text' => 'kept before',
+                            ],
+                        ],
+                    ],
+                    [
+                        'type' => 'paragraph',
+                        'content' => [
+                            [
+                                'type' => 'text',
+                                'text' => 'kept after',
+                            ],
+                        ],
+                    ],
+                ]],
+            ],
+            'script content inside a paragraph is dropped, text around it is kept' => [
+                'html' => '<p>kept before <script>dropped();</script>kept after</p>',
+                'anzuTap' => ['type' => 'doc', 'content' => [
+                    [
+                        'type' => 'paragraph',
+                        'content' => [
+                            [
+                                'type' => 'text',
+                                'text' => 'kept before ',
+                            ],
+                            [
+                                'type' => 'text',
+                                'text' => 'kept after',
+                            ],
+                        ],
+                    ],
+                ]],
+            ],
+            'CDATA written in the HTML text is kept as text' => [
+                'html' => '<p>kept <![CDATA[kept]]> kept</p>',
+                'anzuTap' => ['type' => 'doc', 'content' => [
+                    [
+                        'type' => 'paragraph',
+                        'content' => [
+                            [
+                                'type' => 'text',
+                                'text' => 'kept <![CDATA[kept]]> kept',
+                            ],
+                        ],
+                    ],
+                ]],
+            ],
         ];
     }
 }

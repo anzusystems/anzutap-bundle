@@ -18,6 +18,7 @@ use AnzuSystems\AnzutapBundle\Node\Transformer\Mark\AnzuMarkTransformerInterface
 use AnzuSystems\AnzutapBundle\Node\Transformer\Node\AnzuNodeTransformerInterface;
 use AnzuSystems\AnzutapBundle\Node\TransformerProvider\MarktransformerProviderInterface;
 use AnzuSystems\AnzutapBundle\Node\TransformerProvider\NodeTransformerProviderInterface;
+use DOMCdataSection;
 use DOMDocument;
 use DOMElement;
 use DOMNode;
@@ -120,7 +121,8 @@ final class AnzutapEditor
         $nodes = [];
 
         foreach ($node->childNodes as $childNode) {
-            if (false === ($childNode instanceof DOMText || $childNode instanceof DOMElement)) {
+            // The HTML parser keeps the raw content of <script> and <style> as CDATA, which is never body text.
+            if ($childNode instanceof DOMCdataSection || false === ($childNode instanceof DOMText || $childNode instanceof DOMElement)) {
                 continue;
             }
 
