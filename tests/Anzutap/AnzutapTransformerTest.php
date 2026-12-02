@@ -171,6 +171,29 @@ final class AnzutapTransformerTest extends AnzuKernelTestCase
                     ],
                 ]],
             ],
+            [
+                'html' => '<p>a</p><script>var x = "<b>";</script><style>p{color:red}</style><p>b</p>',
+                'anzuTap' => ['type' => 'doc', 'content' => [
+                    [
+                        'type' => 'paragraph',
+                        'content' => [
+                            [
+                                'type' => 'text',
+                                'text' => 'a',
+                            ],
+                        ],
+                    ],
+                    [
+                        'type' => 'paragraph',
+                        'content' => [
+                            [
+                                'type' => 'text',
+                                'text' => 'b',
+                            ],
+                        ],
+                    ],
+                ]],
+            ],
         ];
     }
 }
