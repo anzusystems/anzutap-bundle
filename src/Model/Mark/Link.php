@@ -57,12 +57,12 @@ final class Link extends AbstractMark
         if ($markAttrs[self::ATTRIBUTE_EXTERNAL] ?? false) {
             $attrs['target'] = '_blank';
         }
-        $rel = array_filter([
-            ($markAttrs[self::ATTRIBUTE_SPONSORED] ?? false) ? self::ATTRIBUTE_SPONSORED : null,
-            ($markAttrs[self::ATTRIBUTE_NOFOLLOW] ?? false) ? self::ATTRIBUTE_NOFOLLOW : null,
-        ]);
-        if ($rel) {
-            $attrs['rel'] = implode(',', $rel);
+        $rel = AnzutapHelper::buildRel(
+            sponsored: (bool) ($markAttrs[self::ATTRIBUTE_SPONSORED] ?? false),
+            nofollow: (bool) ($markAttrs[self::ATTRIBUTE_NOFOLLOW] ?? false),
+        );
+        if (is_string($rel)) {
+            $attrs['rel'] = $rel;
         }
         if ($markAttrs['itext'] ?? false) {
             $attrs['data-itext'] = 1;
