@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace AnzuSystems\AnzutapBundle\Helper;
 
+use AnzuSystems\AnzutapBundle\Model\Mark\Link;
 use AnzuSystems\AnzutapBundle\Model\Node\NodeInterface;
 use function Symfony\Component\String\b;
 
@@ -11,6 +12,7 @@ use function Symfony\Component\String\b;
 final class AnzutapHelper
 {
     private const array ALLOWED_HREF_SCHEMES = ['http', 'https', 'mailto', 'tel'];
+    private const string REL_SEPARATOR = ' ';
 
     public static function escapeAttribute(string $value): string
     {
@@ -28,6 +30,19 @@ final class AnzutapHelper
             ->match('/^([a-z][a-z\d+.\-]*):/')[1] ?? null;
 
         return null === $scheme || in_array($scheme, self::ALLOWED_HREF_SCHEMES, true);
+    }
+
+    public static function buildRel(bool $sponsored, bool $nofollow): ?string
+    {
+        $rel = array_filter([
+            $sponsored ? Link::ATTRIBUTE_SPONSORED : null,
+            $nofollow ? Link::ATTRIBUTE_NOFOLLOW : null,
+        ]);
+        if ([] === $rel) {
+            return null;
+        }
+
+        return implode(self::REL_SEPARATOR, $rel);
     }
 
     private static function decodeAttribute(string $value): string
